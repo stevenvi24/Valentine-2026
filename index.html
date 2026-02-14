@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💌 Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ff9a9e;
+      --bg2:#fad0c4;
+      --card:#ffffffcc;
+      --text:#2a2a2a;
+      --yes:#ff3b7a;
+      --no:#3a3a3a;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background: radial-gradient(circle at top left, var(--bg2), transparent 60%),
+                  radial-gradient(circle at bottom right, var(--bg1), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    .card{
+      width:min(680px, 92vw);
+      background:var(--card);
+      border:1px solid #ffffff70;
+      backdrop-filter: blur(10px);
+      border-radius:24px;
+      padding:28px 22px;
+      box-shadow: 0 20px 80px rgba(0,0,0,.18);
+      position:relative;
+    }
+
+    .top{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:10px;
+      flex-wrap:wrap;
+      text-align:center;
+    }
+
+    .heart{
+      font-size:46px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{ transform: translateY(0) rotate(-2deg); }
+      50%{ transform: translateY(-10px) rotate(2deg); }
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(26px, 4vw, 40px);
+      letter-spacing:-0.5px;
+    }
+
+    p{
+      margin:10px auto 18px;
+      max-width:52ch;
+      text-align:center;
+      font-size:clamp(14px, 2.5vw, 18px);
+      line-height:1.5;
+      opacity:.9;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:8px;
+      position:relative;
+      min-height:64px;
+    }
+
+    button{
+      border:none;
+      border-radius:999px;
+      padding:14px 22px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      box-shadow: 0 10px 26px rgba(0,0,0,.15);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active{ transform: scale(.98); }
+
+    #yesBtn{
+      background: linear-gradient(135deg, #ff2f6d, #ff77a8);
+      color:white;
+    }
+
+    #yesBtn:hover{ transform: translateY(-2px) scale(1.02); }
+
+    #noBtn{
+      background: rgba(20,20,20,.85);
+      color:white;
+      position:absolute; /* so we can move it */
+      left: 52%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:18px;
+      font-size:13px;
+      opacity:.7;
+    }
+
+    /* Success overlay */
+    .overlay{
+      position:absolute;
+      inset:0;
+      border-radius:24px;
+      background: linear-gradient(135deg, #ffffffdd, #ffffffaa);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+    }
+
+    .overlay.show{ display:flex; }
+
+    .success{
+      max-width:56ch;
+    }
+
+    .success h2{
+      margin:0 0 8px;
+      font-size:clamp(24px, 3.8vw, 36px);
+    }
+
+    .success p{ margin: 0 auto 16px; }
+
+    .mini{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid #00000010;
+      box-shadow: 0 10px 30px rgba(0,0,0,.10);
+      font-weight:700;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      top:-10px;
+      width:10px;
+      height:14px;
+      border-radius:2px;
+      animation: fall linear forwards;
+      pointer-events:none;
+      opacity:.95;
+    }
+
+    @keyframes fall{
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="top">
+      <div class="heart">💘</div>
+      <h1 id="title">Will you be my Valentine?</h1>
+      <div class="heart">🍓</div>
+    </div>
+
+    <p id="subtitle">
+      I’m officially applying for the position of <b>your Valentine</b>.  
+      Benefits include: Food, Attention, Bubble Tea, and Stories
+    </p>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="footer">
+      Made with Love and Hugs 
+    </div>
+
+    <section class="overlay" id="overlay">
+      <div class="success">
+        <h2>YAYYYYY 💞</h2>
+        <p>
+          You just made my day.  
+          Now get ready and make sure to be pretty 😌
+        </p>
+        <div class="mini">Screenshot this and send it to me 😌📸</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const btnArea = document.getElementById("btnArea");
+    const overlay = document.getElementById("overlay");
+
+    // Place No button nicely on first load
+    function centerNo(){
+      const area = btnArea.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      const x = area.width * 0.65 - btn.width/2;
+      const y = 0;
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+    window.addEventListener("load", centerNo);
+    window.addEventListener("resize", centerNo);
+
+    // Move "No" button to a random spot within the button area
+    function moveNo(){
+      const area = btnArea.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+
+      const pad = 6;
+      const maxX = area.width - btn.width - pad;
+      const maxY = area.height - btn.height - pad;
+
+      // If area is too small, just nudge a bit
+      const x = Math.max(pad, Math.random() * Math.max(pad, maxX));
+      const y = Math.max(pad, Math.random() * Math.max(pad, maxY));
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // Make it dodge on hover (desktop) + touch (mobile)
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNo();
+    }, {passive:false});
+
+    // If "No" somehow gets clicked, be dramatic
+    noBtn.addEventListener("click", moveNo);
+
+    // Yes = success + confetti
+    yesBtn.addEventListener("click", () => {
+      overlay.classList.add("show");
+      popConfetti(90);
+    });
+
+    function popConfetti(count=60){
+      const colors = ["#ff3b7a", "#ffd166", "#06d6a0", "#4dabf7", "#c77dff", "#ff7aa2"];
+      for(let i=0;i<count;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration = (2 + Math.random()*2.5) + "s";
+        c.style.width = (6 + Math.random()*10) + "px";
+        c.style.height = (8 + Math.random()*14) + "px";
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 5200);
+      }
+    }
+  </script>
+</body>
+</html>
